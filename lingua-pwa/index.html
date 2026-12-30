@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>LinguaFlow — Coréen, Chinois, Anglais</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header & sélecteur de langue -->
+    <header class="header">
+      <div class="header-top">
+        <h1>LinguaFlow</h1>
+        <span class="streak" id="streakBadge">🔥 0 j</span>
+      </div>
+      <nav class="lang-switcher" aria-label="Choisir une langue">
+        <button class="lang-btn active" data-lang="ko">🇰🇷 Coréen</button>
+        <button class="lang-btn" data-lang="zh">🇨🇳 Chinois</button>
+        <button class="lang-btn" data-lang="en">🇬🇧 Anglais</button>
+      </nav>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main">
+      <!-- Vue Flashcards -->
+      <section id="view-cards" class="view active">
+        <div class="card-meta">
+          <span id="cardCategory" class="badge">Salutations</span>
+          <span id="cardCounter" class="counter">1 / 12</span>
+        </div>
+
+        <div class="flashcard" id="flashcard">
+          <div class="card-word" id="cardWord">안녕하세요</div>
+          <div class="card-roman" id="cardRoman">Annyeonghaseyo</div>
+          <div class="card-meaning hidden" id="cardMeaning">
+            <strong id="cardTranslation">Bonjour</strong>
+            <p id="cardNote">Forme polie standard</p>
+          </div>
+          <button class="btn-reveal" id="btnReveal">Afficher la traduction</button>
+        </div>
+
+        <div class="audio-controls">
+          <button class="btn-audio" id="btnSpeakNormal">🔊 Écouter (1x)</button>
+          <button class="btn-audio secondary" id="btnSpeakSlow">🐢 Lent (0.7x)</button>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-status review" id="btnReview">🔄 À revoir</button>
+          <button class="btn-status mastered" id="btnMastered">✅ Maîtrisé</button>
+        </div>
+
+        <div class="nav-arrows">
+          <button class="btn-ghost" id="btnPrev">← Précédent</button>
+          <button class="btn-ghost" id="btnNext">Suivant →</button>
+        </div>
+      </section>
+
+      <!-- Vue Oral (Speaking) -->
+      <section id="view-speak" class="view">
+        <div class="speak-card">
+          <p class="hint">Prononce ce mot ou cette phrase à voix haute :</p>
+          <div class="card-word" id="speakWord">안녕하세요</div>
+          <div class="card-roman" id="speakRoman">Annyeonghaseyo</div>
+          <p class="speak-translation" id="speakTranslation">Bonjour</p>
+          <button class="btn-audio small" id="btnSpeakRef">🔊 Écouter le modèle</button>
+        </div>
+
+        <div class="mic-area">
+          <button class="btn-mic" id="btnMic" aria-label="Démarrer le micro">
+            🎤 Parler
+          </button>
+          <p id="micStatus" class="mic-status">Appuie pour parler</p>
+          <p id="speechWarning" class="warning hidden">
+            La reconnaissance vocale n'est pas supportée sur ce navigateur. Essaie Chrome ou Edge.
+          </p>
+        </div>
+
+        <div id="speakResult" class="speak-result hidden">
+          <div class="result-row">
+            <span>Entendu :</span>
+            <strong id="heardText">-</strong>
+          </div>
+          <div class="result-row">
+            <span>Précision :</span>
+            <strong id="scoreText">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="scoreBar"></div>
+          </div>
+          <p id="feedbackText" class="feedback"></p>
+        </div>
+
+        <div class="nav-arrows">
+          <button class="btn-ghost" id="btnSpeakPrev">← Précédent</button>
+          <button class="btn-ghost" id="btnSpeakNext">Suivant →</button>
+        </div>
+      </section>
+
+      <!-- Vue Ajouter un mot -->
+      <section id="view-add" class="view">
+        <h2>Ajouter un mot</h2>
+        <form id="addForm" class="form">
+          <label>
+            Langue
+            <select id="inputLang" required>
+              <option value="ko">🇰🇷 Coréen</option>
+              <option value="zh">🇨🇳 Chinois mandarin</option>
+              <option value="en">🇬🇧 Anglais</option>
+            </select>
+          </label>
+          <label>
+            Mot / Phrase (langue cible)
+            <input type="text" id="inputWord" placeholder="Ex: 감사합니다" required />
+          </label>
+          <label>
+            Romanisation / Pinyin
+            <input type="text" id="inputRoman" placeholder="Ex: Gamsahamnida" />
+          </label>
+          <label>
+            Traduction en français
+            <input type="text" id="inputTranslation" placeholder="Ex: Merci beaucoup" required />
+          </label>
+          <label>
+            Catégorie
+            <input type="text" id="inputCategory" placeholder="Ex: Politesse" value="Perso" />
+          </label>
+          <label>
+            Note / Niveau de politesse (optionnel)
+            <input type="text" id="inputNote" placeholder="Ex: Très poli" />
+          </label>
+          <button type="submit" class="btn-primary">Enregistrer le mot</button>
+        </form>
+        <p id="addFeedback" class="feedback success hidden">Mot ajouté avec succès !</p>
+      </section>
+
+      <!-- Vue Progression -->
+      <section id="view-stats" class="view">
+        <h2>Ta progression</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+        <button id="btnReset" class="btn-ghost danger">Réinitialiser ma progression</button>
+      </section>
+    </main>
+
+    <!-- Navigation inférieure (mobile-first) -->
+    <nav class="tab-bar" aria-label="Navigation principale">
+      <button class="tab-btn active" data-view="view-cards">
+        <span>🗂️</span><small>Cartes</small>
+      </button>
+      <button class="tab-btn" data-view="view-speak">
+        <span>🎤</span><small>Oral</small>
+      </button>
+      <button class="tab-btn" data-view="view-add">
+        <span>➕</span><small>Ajouter</small>
+      </button>
+      <button class="tab-btn" data-view="view-stats">
+        <span>📊</span><small>Progrès</small>
+      </button>
+    </nav>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
